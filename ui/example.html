@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plain light components</title>
+<link rel="stylesheet" href="plain.css">
+<script defer src="elements.js"></script>
+<body class="ry-light">
+<ry-plaster></ry-plaster>
+<div class="ry-page">
+  <header class="ry-head">
+    <h1>Field notes <lemon-mark></lemon-mark></h1>
+    <nav aria-label="Sections"><a href="#photos">Photos</a> / <a href="#notes">Notes</a></nav>
+  </header>
+  <p id="notes">Three photographs from the background gallery.</p>
+  <section id="photos" class="ry-rack" aria-label="Photos">
+    <figure><img src="../source content/backgrounds/photos/IMG_1978.jpg" alt="Photo 1978"><figcaption>1978</figcaption></figure>
+    <figure><img src="../source content/backgrounds/photos/IMG_2604.jpg" alt="Photo 2604"><figcaption>2604</figcaption></figure>
+    <figure><img src="../source content/backgrounds/photos/IMG_3827.jpg" alt="Photo 3827"><figcaption>3827</figcaption></figure>
+  </section>
+  <footer><button class="ry-link">Change the lemon</button></footer>
+</div>
+<script>
+const mark = document.querySelector('lemon-mark')
+document.querySelector('button').onclick = () => mark.setAttribute('pose', (Number(mark.getAttribute('pose')) + 1) % 3)
+</script>
+</body>
+</html>
