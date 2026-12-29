@@ -1,0 +1,28 @@
+body { margin: 0; background: #121212 }
+.column {
+  box-sizing: border-box;
+  width: min(565px, calc(100% - 16px));
+  position: relative;
+  margin: 32px auto;
+  padding: 24px 16px;
+  background: var(--paper);
+  color: var(--text);
+  box-shadow: 0 0 48px #08070780;
+  backdrop-filter: blur(8px);
+}
+header, h2, footer { text-align: center }
+h1 { margin: 0; font: bold 36px/1.15 Arial, sans-serif }
+h2 { font-size: 1em }
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+nav, footer { font: 12px/1.4 Arial, sans-serif; color: var(--muted) }
+footer { margin-top: 28px }
+.home-photo { display: block; width: 80%; margin: 16px auto }
+a { color: var(--link) }
+a:visited { color: var(--visited) }

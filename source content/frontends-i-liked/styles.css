@@ -1,0 +1,107 @@
+#app .column {
+  margin-top: 20px;
+}
+
+body:not([data-style="original"]) .column {
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  line-height: 1.45;
+  padding: clamp(16px, 4vw, 30px);
+}
+
+body:not([data-style="original"]) #app :is(h1, nav, footer) {
+  font-family: inherit;
+}
+
+body:not([data-style="original"]) #app nav {
+  text-transform: none;
+  font-size: 1em;
+}
+
+body:not([data-style="original"]) #app footer {
+  font-size: 0.9em;
+}
+
+body:is([data-style="plain"], [data-style="index"], [data-style="news"]) #app :is(header, h2, .section-title, footer) {
+  text-align: left;
+}
+
+body:is([data-style="plain"], [data-style="index"], [data-style="news"]) #app nav {
+  justify-content: start;
+}
+
+body:is([data-style="plain"], [data-style="index"], [data-style="news"]) #app .home-photo {
+  width: 100%;
+}
+
+[data-style="plain"] {
+  --paper: #151515;
+  --text: #eee;
+  --muted: #ccc;
+  --link: #94baff;
+  --visited: #d8acff;
+}
+
+[data-style="paper"] {
+  color-scheme: light;
+  --paper: #f3ede4;
+  --text: #201c17;
+  --muted: #514942;
+  --link: #0000cc;
+  --visited: #551a8b;
+}
+
+[data-style="index"] .column {
+  --paper: #080808;
+  --text: #fafafa;
+  --muted: #ccc;
+  --link: #8eddd1;
+  --visited: #ebbaf3;
+  font: 15px/1.5 monospace;
+  border: 1px solid #999;
+}
+
+[data-style="index"] #app h1 {
+  font-size: 1.45em;
+}
+
+[data-style="night"] .column {
+  --paper: #251f1b;
+  --text: #f7ecd7;
+  --muted: #e5d2bd;
+  --link: #ffcb85;
+  --visited: #edbacc;
+  font: 17px/1.55 Georgia, serif;
+}
+
+[data-style="news"] .column {
+  --paper: #dedede;
+  --text: #121212;
+  --muted: #444;
+  --link: #16238c;
+  --visited: #612476;
+  color-scheme: light;
+  font-family: Arial, sans-serif;
+}
+
+[data-style="news"] #app h1 {
+  font: bold 30px Georgia, serif;
+}
+
+
+[data-style="original"] {
+  --paper: rgb(11 15 43 / 92%);
+  --text: #f3f1ed;
+  --muted: #c2c6de;
+  --link: #a7bcff;
+  --visited: #d0bfff;
+}
+
+[data-style="plain"][data-tone="light"] {
+  --paper: #f3ede4;
+  --text: #1c1917;
+  --muted: #42364f;
+  --link: #0000ee;
+  --visited: #191970;
+}
