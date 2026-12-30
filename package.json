@@ -1,0 +1,12 @@
+{
+  "name": "ry-components",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Plain HTML component registry, WebGL photographic backgrounds, and agent skill.",
+  "scripts": {
+    "build": "node scripts/build-registry.mjs",
+    "test": "node --test tests/registry.test.mjs",
+    "verify": "npm run build && npm test"
+  }
+}

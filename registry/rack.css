@@ -1,0 +1,40 @@
+.ry-rack {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+  gap: clamp(4px, 1.2vw, 14px);
+}
+.ry-rack figure {
+  margin: 0;
+  min-width: 0;
+}
+.ry-rack img {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: var(--surface, #fdfbf7);
+  border: 1px solid var(--rule, #d4ccc0);
+  object-fit: contain;
+  padding: 7%;
+  transition: padding .25s;
+}
+.ry-rack a {
+  display: block;
+}
+.ry-rack a:hover img {
+  padding: 3%;
+  outline: 1px solid currentColor;
+}
+.ry-rack figcaption {
+  margin-top: 8px;
+  font: 13px/1.35 Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+.ry-rack data {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ry-rack img { transition: none; }
+}

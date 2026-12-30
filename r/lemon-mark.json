@@ -1,0 +1,20 @@
+{
+  "name": "lemon-mark",
+  "title": "Lemon SVG mark",
+  "description": "Decorative inline <lemon-mark> SVG with pose=0 (smile), pose=1 (wink), and pose=2 (surprised).",
+  "requires": [
+    "theme"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "ui/lemon-mark.css",
+      "content": "lemon-mark {\n  display: inline-block;\n  width: 1.2em;\n  vertical-align: -.15em;\n  transform: rotate(-8deg);\n  transition: transform .25s ease;\n}\nlemon-mark svg {\n  display: block;\n  width: 100%;\n}\nlemon-mark[pose=\"1\"] {\n  transform: rotate(12deg);\n}\nlemon-mark[pose=\"2\"] {\n  transform: rotate(-18deg);\n}\nlemon-mark:is(:hover, [pose=\"1\"]) .eye {\n  transform: scaleY(.15);\n  transform-origin: center;\n  transform-box: fill-box;\n}\nlemon-mark[pose=\"2\"] .smile {\n  display: none;\n}\nlemon-mark:not([pose=\"2\"]) .o {\n  display: none;\n}\n@media (prefers-reduced-motion: reduce) {\n  lemon-mark { transition: none; }\n}\n"
+    },
+    {
+      "path": "ui/lemon-mark.js",
+      "content": "(() => {\n  class Lemon extends HTMLElement {\n    connectedCallback() {\n      this.setAttribute('aria-hidden', 'true')\n      this.innerHTML = `<svg viewBox=\"0 0 56 47\" fill=\"none\" stroke=\"#252316\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n        <path d=\"M31 16Q28 3 13 4Q17 16 31 16Z\" fill=\"#75a44b\"/>\n        <path d=\"M30 16Q31 6 44 3Q42 14 30 16Z\" fill=\"#4e843a\"/>\n        <path d=\"M6 28C11 15 24 11 37 14C44 16 47 13 49 17Q49 20 50 22C56 34 36 47 19 43Q12 42 8 39C-1 39 3 33 6 28Z\" fill=\"#ffdf32\"/>\n        <path d=\"M11 27Q13 23 18 21\" stroke=\"#fff9c0\" stroke-width=\"3\"/>\n        <path d=\"M24 28v2\" stroke-width=\"3\"/>\n        <path class=\"eye\" d=\"M37 26v2\" stroke-width=\"3\"/>\n        <path class=\"smile\" d=\"M28 32q3 4 6-1\"/>\n        <circle class=\"o\" cx=\"31\" cy=\"32\" r=\"1.8\" fill=\"#252316\"/>\n        <path d=\"M18 33h3m19-3h3\" stroke=\"#ee9061\" stroke-width=\"2.6\"/>\n      </svg>`\n    }\n  }\n  if (!customElements.get('lemon-mark')) customElements.define('lemon-mark', Lemon)\n})()\n"
+    }
+  ],
+  "assets": []
+}

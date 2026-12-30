@@ -11,3 +11,5 @@ Open [example.html](example.html) for the markup. Use the stylesheet and deferre
 - `.ry-rack` lays out figures with equal photo areas, captions and prices. Set `--columns` on the parent for a different count. Put the link on the photo and keep controls outside it.
 
 For optional offline WebGL previews, the installer produces `ui/offline.js`. Load it before `elements.js` only on file URLs. It bundles the same fragment shader and photo so opening the site directly does not require local fetch permissions.
+
+Use `<ry-plaster variant="ash-aperture"></ry-plaster>` for Ash Aperture. Both light variants use photo 3827.

@@ -1,0 +1,16 @@
+{
+  "name": "page-header",
+  "title": "Page header",
+  "description": "Left-aligned title with inline slash-separated navigation (.ry-head) and bold aria-current active state.",
+  "requires": [
+    "theme"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "ui/page-header.css",
+      "content": ".ry-head {\n  display: block;\n  text-align: left;\n  min-height: 0;\n  border: 0;\n  padding: 0;\n}\n.ry-head h1 {\n  margin: 0;\n  font: bold 36px/1.15 Arial, sans-serif;\n  letter-spacing: normal;\n}\n.ry-head h1 a[href] {\n  color: inherit;\n  text-decoration: none;\n}\n.ry-head nav {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  gap: 4px 8px;\n  margin: 6px 0 0;\n  font: inherit;\n  color: var(--muted);\n  text-transform: none;\n}\n.ry-head nav span {\n  display: inline;\n}\n:is(.ry-light, .ry-dark) nav a[aria-current=\"page\"] {\n  font-weight: bold;\n}\n"
+    }
+  ],
+  "assets": []
+}

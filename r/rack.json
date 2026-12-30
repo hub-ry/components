@@ -1,0 +1,16 @@
+{
+  "name": "rack",
+  "title": "Garment & photo rack",
+  "description": "Equal-aspect 4:5 catalog grid (.ry-rack) with hover framing, captions, and tabular-nums prices.",
+  "requires": [
+    "theme"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "ui/rack.css",
+      "content": ".ry-rack {\n  display: grid;\n  grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));\n  gap: clamp(4px, 1.2vw, 14px);\n}\n.ry-rack figure {\n  margin: 0;\n  min-width: 0;\n}\n.ry-rack img {\n  box-sizing: border-box;\n  display: block;\n  width: 100%;\n  aspect-ratio: 4 / 5;\n  background: var(--surface, #fdfbf7);\n  border: 1px solid var(--rule, #d4ccc0);\n  object-fit: contain;\n  padding: 7%;\n  transition: padding .25s;\n}\n.ry-rack a {\n  display: block;\n}\n.ry-rack a:hover img {\n  padding: 3%;\n  outline: 1px solid currentColor;\n}\n.ry-rack figcaption {\n  margin-top: 8px;\n  font: 13px/1.35 Arial, sans-serif;\n  overflow-wrap: anywhere;\n}\n.ry-rack data {\n  display: block;\n  font-variant-numeric: tabular-nums;\n  margin-top: 2px;\n}\n@media (prefers-reduced-motion: reduce) {\n  .ry-rack img { transition: none; }\n}\n"
+    }
+  ],
+  "assets": []
+}

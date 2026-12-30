@@ -1,0 +1,103 @@
+{
+  "schema": "https://raw.githubusercontent.com/hub-ry/components/main/r/index.json",
+  "repo": "https://github.com/hub-ry/components",
+  "items": [
+    {
+      "name": "theme",
+      "title": "Plain HTML theme",
+      "description": "Scoped light/dark Plain HTML color tokens, 565px reading column (.ry-page), classic underlined links, focus outlines, and reduced-motion reset.",
+      "requires": [],
+      "files": [
+        { "src": "registry/theme.css", "dest": "ui/theme.css" }
+      ],
+      "assets": []
+    },
+    {
+      "name": "page-header",
+      "title": "Page header",
+      "description": "Left-aligned title with inline slash-separated navigation (.ry-head) and bold aria-current active state.",
+      "requires": ["theme"],
+      "files": [
+        { "src": "registry/page-header.css", "dest": "ui/page-header.css" }
+      ],
+      "assets": []
+    },
+    {
+      "name": "plaster",
+      "title": "WebGL plaster background",
+      "description": "Custom element <ry-plaster> rendering Raking Plaster, Ash Aperture, or any of the 37 photographic WebGL 2 shader variants with reduced-motion and tab-visibility pause.",
+      "requires": ["theme"],
+      "files": [
+        { "src": "registry/plaster.css", "dest": "ui/plaster.css" },
+        { "src": "registry/plaster.js", "dest": "ui/plaster.js" }
+      ],
+      "assets": [
+        "source content/backgrounds/render.js",
+        "source content/backgrounds/variants.js",
+        "source content/backgrounds/proof.frag",
+        "source content/backgrounds/photos/IMG_3827.jpg"
+      ]
+    },
+    {
+      "name": "rack",
+      "title": "Garment & photo rack",
+      "description": "Equal-aspect 4:5 catalog grid (.ry-rack) with hover framing, captions, and tabular-nums prices.",
+      "requires": ["theme"],
+      "files": [
+        { "src": "registry/rack.css", "dest": "ui/rack.css" }
+      ],
+      "assets": []
+    },
+    {
+      "name": "spread",
+      "title": "Editorial spread",
+      "description": "Two-column prose-left, proof-right spread (.ry-spread) and balanced 2-up comparison band (.ry-spread-pair) with hairline rules.",
+      "requires": ["theme"],
+      "files": [
+        { "src": "registry/spread.css", "dest": "ui/spread.css" }
+      ],
+      "assets": []
+    },
+    {
+      "name": "metrics-table",
+      "title": "Metrics table",
+      "description": "Hairline tabular-nums serif data table (.ry-metrics) for evaluation benchmarks and experiment logs.",
+      "requires": ["theme"],
+      "files": [
+        { "src": "registry/metrics-table.css", "dest": "ui/metrics-table.css" }
+      ],
+      "assets": []
+    },
+    {
+      "name": "filter-bar",
+      "title": "Archive filter bar & pager",
+      "description": "Flat hairline search/select/number filter bar (.ry-filters) and prev/next pagination strip (.ry-pager).",
+      "requires": ["theme"],
+      "files": [
+        { "src": "registry/filter-bar.css", "dest": "ui/filter-bar.css" }
+      ],
+      "assets": []
+    },
+    {
+      "name": "callout",
+      "title": "Paper callout",
+      "description": "Flat 1px bordered aside/note (.ry-callout) with zero rounded pills or gradients.",
+      "requires": ["theme"],
+      "files": [
+        { "src": "registry/callout.css", "dest": "ui/callout.css" }
+      ],
+      "assets": []
+    },
+    {
+      "name": "lemon-mark",
+      "title": "Lemon SVG mark",
+      "description": "Decorative inline <lemon-mark> SVG with pose=0 (smile), pose=1 (wink), and pose=2 (surprised).",
+      "requires": ["theme"],
+      "files": [
+        { "src": "registry/lemon-mark.css", "dest": "ui/lemon-mark.css" },
+        { "src": "registry/lemon-mark.js", "dest": "ui/lemon-mark.js" }
+      ],
+      "assets": []
+    }
+  ]
+}

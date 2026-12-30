@@ -1,0 +1,16 @@
+{
+  "name": "metrics-table",
+  "title": "Metrics table",
+  "description": "Hairline tabular-nums serif data table (.ry-metrics) for evaluation benchmarks and experiment logs.",
+  "requires": [
+    "theme"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "ui/metrics-table.css",
+      "content": ".ry-metrics {\n  width: 100%;\n  max-width: 62ch;\n  border-collapse: collapse;\n  margin: 14px 0 4px;\n  font-size: 15px;\n  font-variant-numeric: tabular-nums;\n}\n.ry-metrics th,\n.ry-metrics td {\n  padding: 6px 10px 6px 0;\n  border-bottom: 1px solid var(--rule, #d4ccc0);\n  text-align: right;\n}\n.ry-metrics th:first-child,\n.ry-metrics td:first-child {\n  text-align: left;\n}\n.ry-metrics th {\n  font-weight: normal;\n  color: var(--muted, #42364f);\n  border-bottom-color: #ada596;\n}\n"
+    }
+  ],
+  "assets": []
+}

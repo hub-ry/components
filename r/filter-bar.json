@@ -1,0 +1,16 @@
+{
+  "name": "filter-bar",
+  "title": "Archive filter bar & pager",
+  "description": "Flat hairline search/select/number filter bar (.ry-filters) and prev/next pagination strip (.ry-pager).",
+  "requires": [
+    "theme"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "ui/filter-bar.css",
+      "content": ".ry-filters {\n  display: grid;\n  grid-template-columns: 2fr repeat(4, 1fr) auto;\n  align-items: end;\n  gap: 10px;\n  padding: 15px 0;\n  border-block: 1px solid var(--rule, #d4ccc0);\n}\n.ry-filters label,\n.ry-filters input,\n.ry-filters select,\n.ry-filters button,\n.ry-pager,\n.ry-pager button {\n  font: inherit;\n  font-size: 15px;\n  min-width: 0;\n}\n.ry-filters input,\n.ry-filters select,\n.ry-filters button,\n.ry-pager button {\n  border: 1px solid #ada596;\n  border-radius: 0;\n  color: inherit;\n  background: var(--surface, #fffdf9);\n  padding: 7px 9px;\n  min-height: 38px;\n}\n.ry-filters input,\n.ry-filters select {\n  width: 100%;\n  display: block;\n  box-sizing: border-box;\n  margin-top: 4px;\n}\n.ry-filters button,\n.ry-pager button {\n  cursor: pointer;\n  padding-inline: 14px;\n}\n.ry-filters button:disabled,\n.ry-pager button:disabled {\n  opacity: .45;\n  cursor: default;\n}\n.ry-pager {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin: 26px 0;\n}\n@media (max-width: 850px) {\n  .ry-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }\n}\n@media (max-width: 560px) {\n  .ry-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n}\n"
+    }
+  ],
+  "assets": []
+}

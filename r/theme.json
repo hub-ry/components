@@ -1,0 +1,14 @@
+{
+  "name": "theme",
+  "title": "Plain HTML theme",
+  "description": "Scoped light/dark Plain HTML color tokens, 565px reading column (.ry-page), classic underlined links, focus outlines, and reduced-motion reset.",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "ui/theme.css",
+      "content": "/* Light Plain HTML, scoped so it can sit alongside existing app styles. */\n.ry-light {\n  color-scheme: light;\n  --ground: #ebe9e4;\n  --paper: #f3ede4;\n  --surface: #fdfbf7;\n  --text: #1c1917;\n  --muted: #42364f;\n  --link: #0000ee;\n  --visited: #191970;\n  --rule: #d4ccc0;\n  background: var(--ground);\n  color: var(--text);\n  margin: 0;\n  font: 16px/1.45 \"Times New Roman\", Times, Georgia, serif;\n}\n.ry-dark {\n  color-scheme: dark;\n  --ground: #04082b;\n  --paper: #12141a;\n  --surface: #181b22;\n  --text: #ece7df;\n  --muted: #a69f95;\n  --link: #7fa2ff;\n  --visited: #b19cff;\n  --rule: #2e3340;\n  background: var(--ground);\n  color: var(--text);\n  margin: 0;\n  font: 16px/1.45 \"Times New Roman\", Times, Georgia, serif;\n}\n:is(.ry-light, .ry-dark) .ry-page {\n  position: relative;\n  box-sizing: border-box;\n  width: min(var(--column-width, 565px), calc(100% - 16px));\n  margin: clamp(16px, 5vh, 64px) auto;\n  background: var(--paper);\n  color: var(--text);\n  padding: clamp(16px, 4vw, 30px);\n  box-shadow: none;\n  backdrop-filter: none;\n}\n:is(.ry-light, .ry-dark) .ry-page :is(nav, footer, article, main) a[href],\n.ry-link {\n  background: transparent;\n  border: 0;\n  padding: 0;\n  font: inherit;\n  color: var(--link);\n  text-decoration: underline;\n  cursor: pointer;\n  text-underline-offset: 1px;\n}\n:is(.ry-light, .ry-dark) .ry-page :is(nav, footer, article, main) a:visited {\n  color: var(--visited);\n}\n:is(.ry-light, .ry-dark) :focus-visible {\n  outline: 2px solid var(--link);\n  outline-offset: 3px;\n}\n.ry-page footer {\n  margin-top: 28px;\n  padding-top: 14px;\n  border-top: 1px solid var(--rule);\n  text-align: left;\n  font: inherit;\n  font-size: .9em;\n}\n"
+    }
+  ],
+  "assets": []
+}

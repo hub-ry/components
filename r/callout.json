@@ -1,0 +1,16 @@
+{
+  "name": "callout",
+  "title": "Paper callout",
+  "description": "Flat 1px bordered aside/note (.ry-callout) with zero rounded pills or gradients.",
+  "requires": [
+    "theme"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "ui/callout.css",
+      "content": ".ry-callout {\n  margin: 16px 0;\n  padding: 12px 16px;\n  background: var(--surface, #fdfbf7);\n  border: 1px solid var(--rule, #d4ccc0);\n  border-left: 3px solid var(--text, #1c1917);\n  max-width: 62ch;\n}\n.ry-callout > :first-child {\n  margin-top: 0;\n}\n.ry-callout > :last-child {\n  margin-bottom: 0;\n}\n"
+    }
+  ],
+  "assets": []
+}

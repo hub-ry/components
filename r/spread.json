@@ -1,0 +1,16 @@
+{
+  "name": "spread",
+  "title": "Editorial spread",
+  "description": "Two-column prose-left, proof-right spread (.ry-spread) and balanced 2-up comparison band (.ry-spread-pair) with hairline rules.",
+  "requires": [
+    "theme"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "ui/spread.css",
+      "content": ".ry-spread {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);\n  gap: clamp(20px, 3.5vw, 52px);\n  align-items: start;\n  border-top: 1px solid var(--rule, #d4ccc0);\n  padding: 28px 0;\n}\n.ry-spread-pair {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: clamp(20px, 3.5vw, 52px);\n  align-items: start;\n  border-top: 1px solid var(--rule, #d4ccc0);\n  padding: 28px 0;\n}\n.ry-spread-media {\n  min-width: 0;\n}\n.ry-spread-media figure {\n  margin: 0;\n}\n@media (max-width: 1040px) {\n  .ry-spread,\n  .ry-spread-pair {\n    grid-template-columns: 1fr;\n  }\n}\n"
+    }
+  ],
+  "assets": []
+}

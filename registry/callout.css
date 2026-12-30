@@ -1,0 +1,14 @@
+.ry-callout {
+  margin: 16px 0;
+  padding: 12px 16px;
+  background: var(--surface, #fdfbf7);
+  border: 1px solid var(--rule, #d4ccc0);
+  border-left: 3px solid var(--text, #1c1917);
+  max-width: 62ch;
+}
+.ry-callout > :first-child {
+  margin-top: 0;
+}
+.ry-callout > :last-child {
+  margin-bottom: 0;
+}
