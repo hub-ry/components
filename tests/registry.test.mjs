@@ -85,3 +85,32 @@ test('skill/SKILL.md documents every component in r/index.json', async () => {
     assert.ok(skill.includes(`\`${item.name}\``), `skill/SKILL.md missing component ${item.name}`)
   }
 })
+
+test('localhost server serves registry, embed.js, and SKILL.md with CORS and blocks traversal', async () => {
+  const { createComponentsServer } = await import(resolve(root, 'scripts/serve.mjs'))
+  const server = createComponentsServer()
+  await new Promise(r => server.listen(0, '127.0.0.1', r))
+  const { port } = server.address()
+  const base = `http://127.0.0.1:${port}`
+  try {
+    for (const p of ['/r/index.json', '/r/plain.css', '/r/embed.js', '/skill/SKILL.md']) {
+      const res = await fetch(base + p)
+      assert.equal(res.status, 200, `Expected 200 for ${p}`)
+      assert.equal(res.headers.get('access-control-allow-origin'), '*')
+      assert.ok((await res.text()).length > 50)
+    }
+    const bad = await fetch(`${base}/package.json`)
+    assert.equal(bad.status, 403)
+    const trav = await new Promise((resolveReq, rejectReq) => {
+      import('node:http').then(({ default: http }) => {
+        http.get({ host: '127.0.0.1', port, path: '/r/..%2f..%2fetc/passwd' }, res => {
+          res.resume()
+          resolveReq(res.statusCode)
+        }).on('error', rejectReq)
+      })
+    })
+    assert.equal(trav, 403)
+  } finally {
+    await new Promise(r => server.close(r))
+  }
+})

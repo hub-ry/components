@@ -6,6 +6,7 @@
   "description": "Plain HTML component registry, WebGL photographic backgrounds, and agent skill.",
   "scripts": {
     "build": "node scripts/build-registry.mjs",
+    "serve": "node scripts/serve.mjs",
     "test": "node --test tests/registry.test.mjs",
     "verify": "npm run build && npm test"
   }

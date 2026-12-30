@@ -55,4 +55,20 @@ await writeFile(resolve(outDir, 'plain.css'), fullCss)
 await writeFile(resolve(root, 'ui/plain.css'), fullCss)
 await writeFile(resolve(root, 'ui/elements.js'), fullJs)
 
-console.log(`Built ${indexItems.length} registry items into r/ and refreshed ui/plain.css + ui/elements.js`)
+// Build a single self-contained cross-origin bundle (r/embed.js) so any local site can link it directly.
+const readBg = file => readFile(resolve(root, 'source content/backgrounds', file), 'utf8')
+const shader = await readBg('proof.frag')
+const variantsSrc = (await readBg('variants.js')).replace('export const variants', 'const variants')
+const photoB64 = await readFile(resolve(root, 'source content/backgrounds/photos/IMG_3827.jpg'), 'base64')
+const rendererSrc = await readBg('render.js')
+const start = rendererSrc.indexOf('export function createBackground')
+const photoLine = "new URL('./photos/IMG_'+photos[photo], import.meta.url)"
+if (start < 0 || !rendererSrc.includes(photoLine)) throw Error('Check source content/backgrounds/render.js')
+const inlineBg = rendererSrc
+  .slice(start)
+  .replace('export function', 'function')
+  .replace(photoLine, JSON.stringify('data:image/jpeg;base64,' + photoB64))
+const embedJs = `// Generated cross-origin bundle by scripts/build-registry.mjs\n(() => {\nconst fragment=${JSON.stringify(shader)}\n${variantsSrc}\n${inlineBg}\nwindow.ryOfflineBackground=createBackground\n})()\n\n${fullJs}`
+await writeFile(resolve(outDir, 'embed.js'), embedJs)
+
+console.log(`Built ${indexItems.length} registry items into r/ (including r/embed.js) and refreshed ui/plain.css + ui/elements.js`)

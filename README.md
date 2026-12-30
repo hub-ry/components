@@ -1,36 +1,38 @@
 # components
 
-Framework-free Plain HTML component registry, WebGL photographic backgrounds, and agent skill for Ryan Hubbart's sites. Code is copied directly into each project - no runtime npm dependency or build lock-in.
+Framework-free Plain HTML component registry, WebGL photographic backgrounds, and agent skill for Ryan Hubbart's sites. Link directly on localhost during dev, or copy files into a site for deployment.
 
-## Structure
-
-- `registry/` - Source CSS, Web Components, and `catalog.json` metadata.
-- `r/` - Generated static JSON registry (`r/index.json`, `r/<name>.json`, `r/plain.css`) for direct copy/fetch installs.
-- `skill/SKILL.md` - Agent skill teaching Claude Code, Codex, and Gemini the tokens, components, and visual rules.
-- `ui/` - Combined `plain.css` + `elements.js`, standalone `example.html`, and the `install.mjs` CLI.
-- `source content/` - Original 37 WebGL 2 photographic backgrounds, source photos, and layout studies (kept intact).
-
-## Install into a site
+## Instant localhost link
 
 ```sh
-# List all components
+npm run serve   # http://127.0.0.1:4321 (CORS enabled)
+```
+
+Drop into any local HTML page's `<head>`:
+
+```html
+<link rel="stylesheet" href="http://127.0.0.1:4321/r/plain.css">
+<script defer src="http://127.0.0.1:4321/r/embed.js"></script>
+```
+
+## Copy into a site (for deployment)
+
+```sh
 node ui/install.mjs --list
-
-# Install the full default bundle (plain.css + elements.js + plaster assets + offline.js)
 node ui/install.mjs /path/to/site
-
-# Install only specific components (resolves `requires` automatically)
 node ui/install.mjs /path/to/site theme page-header rack spread metrics-table
 ```
 
-## For coding agents
+## Structure
 
-Copy [`skill/SKILL.md`](skill/SKILL.md) into your agent's skills directory, or point your agent at `https://raw.githubusercontent.com/hub-ry/components/main/r/index.json`.
+- `registry/` - Source CSS, Web Components, and `catalog.json`.
+- `r/` - Generated static JSON registry (`r/index.json`, `r/<name>.json`, `r/plain.css`, `r/embed.js`).
+- `skill/SKILL.md` - Agent skill teaching Claude Code, Codex, and Gemini your tokens, components, and rules.
+- `ui/` - Combined `plain.css`, `elements.js`, `example.html`, and `install.mjs`.
+- `source content/` - Original 37 WebGL 2 photographic backgrounds, photos, and layout studies (kept intact).
 
-## Development & verification
+## Verify
 
 ```sh
-npm run build    # Rebuild r/*.json, ui/plain.css, and ui/elements.js from registry/
-npm test         # Run node:test suite (sync check, dependency graph, install smoke tests)
-npm run verify   # Build + verify registry is fresh and all tests pass
+npm run verify   # Rebuilds r/ + ui/ and runs node --test tests/registry.test.mjs
 ```
